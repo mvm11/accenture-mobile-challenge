@@ -39,7 +39,11 @@ void main() {
     });
 
     group('updating existing categories (id != null)', () {
-      const existing = Category(id: 'cat-1', name: 'Old Name', colorHex: '#000000');
+      const existing = Category(
+        id: 'cat-1',
+        name: 'Old Name',
+        colorHex: '#000000',
+      );
 
       setUp(() => gateway.seed([existing]));
 
@@ -65,11 +69,17 @@ void main() {
 
     group('validation', () {
       test('throws ArgumentError for empty name', () async {
-        expect(() => useCase(name: '', colorHex: '#FF6B6B'), throwsArgumentError);
+        expect(
+          () => useCase(name: '', colorHex: '#FF6B6B'),
+          throwsArgumentError,
+        );
       });
 
       test('throws ArgumentError for whitespace-only name', () async {
-        expect(() => useCase(name: '   ', colorHex: '#FF6B6B'), throwsArgumentError);
+        expect(
+          () => useCase(name: '   ', colorHex: '#FF6B6B'),
+          throwsArgumentError,
+        );
       });
 
       test('does not save when name is invalid', () async {

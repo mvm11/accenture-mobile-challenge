@@ -9,7 +9,7 @@ class CategorySqliteAdapter implements CategoryGateway {
   final SqliteDatabase _source;
 
   CategorySqliteAdapter({SqliteDatabase? source})
-      : _source = source ?? SqliteDatabase.instance;
+    : _source = source ?? SqliteDatabase.instance;
 
   Future<Database> get _db async => _source.database;
 

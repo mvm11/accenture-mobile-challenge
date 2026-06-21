@@ -22,7 +22,11 @@ class AppProviders extends StatelessWidget {
   final Widget child;
   final RemoteConfigService remoteConfig;
 
-  const AppProviders({super.key, required this.child, required this.remoteConfig});
+  const AppProviders({
+    super.key,
+    required this.child,
+    required this.remoteConfig,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -44,9 +48,7 @@ class AppProviders extends StatelessWidget {
         Provider(create: (_) => ToggleTaskCompletionUseCase(taskGateway)),
 
         // ── Controllers ────────────────────────────────────────
-        ChangeNotifierProvider(
-          create: (_) => ThemeController(remoteConfig),
-        ),
+        ChangeNotifierProvider(create: (_) => ThemeController(remoteConfig)),
         ChangeNotifierProvider(
           create: (ctx) => CategoriesController(
             getAllCategories: ctx.read(),

@@ -51,7 +51,9 @@ class CategoryCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       taskCount == 1 ? '1 task' : '$taskCount tasks',
-                      style: AppTypography.bodySm.copyWith(color: cs.onSurfaceVariant),
+                      style: AppTypography.bodySm.copyWith(
+                        color: cs.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),
@@ -68,11 +70,7 @@ class CategoryCard extends StatelessWidget {
                 onPressed: onDelete,
                 tooltip: 'Delete category',
               ),
-              Icon(
-                Icons.chevron_right,
-                size: 20,
-                color: cs.onSurfaceVariant,
-              ),
+              Icon(Icons.chevron_right, size: 20, color: cs.onSurfaceVariant),
             ],
           ),
         ),

@@ -79,7 +79,10 @@ void main() {
       });
 
       test('clearDescription takes precedence over description arg', () {
-        final cleared = task.copyWith(description: 'new desc', clearDescription: true);
+        final cleared = task.copyWith(
+          description: 'new desc',
+          clearDescription: true,
+        );
         expect(cleared.description, isNull);
       });
 

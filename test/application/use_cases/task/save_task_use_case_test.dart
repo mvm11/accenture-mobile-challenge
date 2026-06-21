@@ -44,7 +44,10 @@ void main() {
         await useCase(title: 'Task');
         final after = DateTime.now();
         final saved = gateway.store.first.createdAt;
-        expect(saved.isAfter(before.subtract(const Duration(seconds: 1))), isTrue);
+        expect(
+          saved.isAfter(before.subtract(const Duration(seconds: 1))),
+          isTrue,
+        );
         expect(saved.isBefore(after.add(const Duration(seconds: 1))), isTrue);
       });
 
@@ -109,7 +112,11 @@ void main() {
       });
 
       test('updates description', () async {
-        await useCase(id: existingTask.id, title: 'Title', description: 'New desc');
+        await useCase(
+          id: existingTask.id,
+          title: 'Title',
+          description: 'New desc',
+        );
         final saved = gateway.store.firstWhere((t) => t.id == existingTask.id);
         expect(saved.description, 'New desc');
       });
@@ -121,7 +128,11 @@ void main() {
       });
 
       test('updates categoryId', () async {
-        await useCase(id: existingTask.id, title: 'Title', categoryId: 'cat-new');
+        await useCase(
+          id: existingTask.id,
+          title: 'Title',
+          categoryId: 'cat-new',
+        );
         final saved = gateway.store.firstWhere((t) => t.id == existingTask.id);
         expect(saved.categoryId, 'cat-new');
       });

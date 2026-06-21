@@ -9,11 +9,7 @@ class Category {
     required this.colorHex,
   });
 
-  Category copyWith({
-    String? id,
-    String? name,
-    String? colorHex,
-  }) {
+  Category copyWith({String? id, String? name, String? colorHex}) {
     return Category(
       id: id ?? this.id,
       name: name ?? this.name,

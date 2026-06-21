@@ -13,10 +13,7 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   final remoteConfig = await RemoteConfigService.init();
 
-  runApp(AppProviders(
-    remoteConfig: remoteConfig,
-    child: const App(),
-  ));
+  runApp(AppProviders(remoteConfig: remoteConfig, child: const App()));
 }
 
 class App extends StatelessWidget {

@@ -20,7 +20,9 @@ class CategoryFormSheet extends StatefulWidget {
       isScrollControlled: true,
       backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(AppSpacing.radiusLg)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppSpacing.radiusLg),
+        ),
       ),
       builder: (_) => CategoryFormSheet(editingCategory: editingCategory),
     );
@@ -57,10 +59,10 @@ class _CategoryFormSheetState extends State<CategoryFormSheet> {
 
     try {
       await context.read<CategoriesController>().saveCategory(
-            id: widget.editingCategory?.id,
-            name: _nameCtrl.text.trim(),
-            colorHex: ColorHelper.toHex(_selectedColor),
-          );
+        id: widget.editingCategory?.id,
+        name: _nameCtrl.text.trim(),
+        colorHex: ColorHelper.toHex(_selectedColor),
+      );
       if (mounted) Navigator.of(context).pop();
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -70,7 +72,8 @@ class _CategoryFormSheetState extends State<CategoryFormSheet> {
   @override
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);
-    final bottomPadding = mediaQuery.viewInsets.bottom + mediaQuery.padding.bottom;
+    final bottomPadding =
+        mediaQuery.viewInsets.bottom + mediaQuery.padding.bottom;
     final isEditing = widget.editingCategory != null;
 
     return Padding(
@@ -158,11 +161,19 @@ class _ColorPicker extends StatelessWidget {
               color: color,
               shape: BoxShape.circle,
               border: Border.all(
-                color: isSelected ? Theme.of(context).colorScheme.onSurface : Colors.transparent,
+                color: isSelected
+                    ? Theme.of(context).colorScheme.onSurface
+                    : Colors.transparent,
                 width: 3,
               ),
               boxShadow: isSelected
-                  ? [BoxShadow(color: color.withAlpha(100), blurRadius: 6, spreadRadius: 1)]
+                  ? [
+                      BoxShadow(
+                        color: color.withAlpha(100),
+                        blurRadius: 6,
+                        spreadRadius: 1,
+                      ),
+                    ]
                   : null,
             ),
             child: isSelected

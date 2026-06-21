@@ -23,23 +23,28 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final spinnerColor = variant == AppButtonVariant.filled ? Colors.white : AppFoundation.primaryAction;
+    final spinnerColor = variant == AppButtonVariant.filled
+        ? Colors.white
+        : AppFoundation.primaryAction;
     final child = isLoading
         ? SizedBox(
             width: 18,
             height: 18,
-            child: CircularProgressIndicator(strokeWidth: 2, color: spinnerColor),
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              color: spinnerColor,
+            ),
           )
         : icon != null
-            ? Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(icon, size: 18),
-                  const SizedBox(width: AppSpacing.xs),
-                  Text(label),
-                ],
-              )
-            : Text(label);
+        ? Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 18),
+              const SizedBox(width: AppSpacing.xs),
+              Text(label),
+            ],
+          )
+        : Text(label);
 
     switch (variant) {
       case AppButtonVariant.filled:
@@ -47,7 +52,9 @@ class AppButton extends StatelessWidget {
           onPressed: isLoading ? null : onPressed,
           style: FilledButton.styleFrom(
             backgroundColor: AppFoundation.primaryAction,
-            textStyle: AppTypography.labelMd.copyWith(fontWeight: FontWeight.w600),
+            textStyle: AppTypography.labelMd.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.lg,
               vertical: AppSpacing.sm + 4,
@@ -65,7 +72,9 @@ class AppButton extends StatelessWidget {
           style: OutlinedButton.styleFrom(
             foregroundColor: AppFoundation.primaryAction,
             side: const BorderSide(color: AppFoundation.primaryAction),
-            textStyle: AppTypography.labelMd.copyWith(fontWeight: FontWeight.w600),
+            textStyle: AppTypography.labelMd.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.lg,
               vertical: AppSpacing.sm + 4,
@@ -82,7 +91,9 @@ class AppButton extends StatelessWidget {
           onPressed: isLoading ? null : onPressed,
           style: TextButton.styleFrom(
             foregroundColor: AppFoundation.primaryAction,
-            textStyle: AppTypography.labelMd.copyWith(fontWeight: FontWeight.w600),
+            textStyle: AppTypography.labelMd.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
           child: child,
         );

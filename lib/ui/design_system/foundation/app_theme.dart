@@ -41,7 +41,9 @@ abstract final class AppTheme {
         foregroundColor: AppFoundation.bodyText,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: AppTypography.headlineSm.copyWith(color: AppFoundation.bodyText),
+        titleTextStyle: AppTypography.headlineSm.copyWith(
+          color: AppFoundation.bodyText,
+        ),
         surfaceTintColor: Colors.transparent,
       ),
       cardTheme: CardThemeData(
@@ -70,7 +72,10 @@ abstract final class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-          borderSide: const BorderSide(color: AppFoundation.primaryAction, width: 2),
+          borderSide: const BorderSide(
+            color: AppFoundation.primaryAction,
+            width: 2,
+          ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
@@ -93,16 +98,17 @@ abstract final class AppTheme {
     final base = ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.brand500,
-        brightness: Brightness.dark,
-      ).copyWith(
-        surface: const Color(0xFF1A1B1E),
-        onSurface: AppColors.neutral50,
-        onSurfaceVariant: AppColors.neutral300,
-        outline: const Color(0xFF373A40),
-        outlineVariant: const Color(0xFF2C2E33),
-      ),
+      colorScheme:
+          ColorScheme.fromSeed(
+            seedColor: AppColors.brand500,
+            brightness: Brightness.dark,
+          ).copyWith(
+            surface: const Color(0xFF1A1B1E),
+            onSurface: AppColors.neutral50,
+            onSurfaceVariant: AppColors.neutral300,
+            outline: const Color(0xFF373A40),
+            outlineVariant: const Color(0xFF2C2E33),
+          ),
     );
 
     return base.copyWith(
@@ -112,7 +118,9 @@ abstract final class AppTheme {
         foregroundColor: AppColors.neutral50,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: AppTypography.headlineSm.copyWith(color: AppColors.neutral50),
+        titleTextStyle: AppTypography.headlineSm.copyWith(
+          color: AppColors.neutral50,
+        ),
         surfaceTintColor: Colors.transparent,
       ),
       cardTheme: CardThemeData(

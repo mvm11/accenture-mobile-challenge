@@ -91,7 +91,9 @@ class _TasksPageState extends State<TasksPage> {
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            style: TextButton.styleFrom(foregroundColor: AppFoundation.destructiveAction),
+            style: TextButton.styleFrom(
+              foregroundColor: AppFoundation.destructiveAction,
+            ),
             child: const Text('Delete'),
           ),
         ],

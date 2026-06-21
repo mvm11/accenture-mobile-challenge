@@ -35,8 +35,7 @@ class FakeCategoryGateway implements CategoryGateway {
   }
 
   @override
-  Future<void> delete(String id) async =>
-      _store.removeWhere((c) => c.id == id);
+  Future<void> delete(String id) async => _store.removeWhere((c) => c.id == id);
 }
 
 class FakeTaskGateway implements TaskGateway {
@@ -87,8 +86,7 @@ class FakeTaskGateway implements TaskGateway {
   }
 
   @override
-  Future<void> delete(String id) async =>
-      _store.removeWhere((t) => t.id == id);
+  Future<void> delete(String id) async => _store.removeWhere((t) => t.id == id);
 
   @override
   Future<void> deleteAllByCategory(String categoryId) async =>

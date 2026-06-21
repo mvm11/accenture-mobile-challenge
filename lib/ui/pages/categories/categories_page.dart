@@ -35,9 +35,9 @@ class _CategoriesPageState extends State<CategoriesPage> {
         onEdit: (cat) => CategoryFormSheet.show(context, editingCategory: cat),
         onDelete: (cat) => _confirmDelete(context, ctrl, cat.id, cat.name),
         onViewTasks: (cat) async {
-          await Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => TasksPage(category: cat)),
-          );
+          await Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => TasksPage(category: cat)));
           if (context.mounted) ctrl.load();
         },
       ),
@@ -71,7 +71,9 @@ class _CategoriesPageState extends State<CategoriesPage> {
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            style: TextButton.styleFrom(foregroundColor: AppFoundation.destructiveAction),
+            style: TextButton.styleFrom(
+              foregroundColor: AppFoundation.destructiveAction,
+            ),
             child: const Text('Delete'),
           ),
         ],

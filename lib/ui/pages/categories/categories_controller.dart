@@ -17,10 +17,10 @@ class CategoriesController extends ChangeNotifier {
     required SaveCategoryUseCase saveCategory,
     required DeleteCategoryUseCase deleteCategory,
     required GetTaskCountByCategoryUseCase getTaskCount,
-  })  : _getAllCategories = getAllCategories,
-        _saveCategory = saveCategory,
-        _deleteCategory = deleteCategory,
-        _getTaskCount = getTaskCount;
+  }) : _getAllCategories = getAllCategories,
+       _saveCategory = saveCategory,
+       _deleteCategory = deleteCategory,
+       _getTaskCount = getTaskCount;
 
   List<Category> _categories = [];
   Map<String, int> _taskCounts = {};
@@ -54,9 +54,11 @@ class CategoriesController extends ChangeNotifier {
 
   Future<void> _refreshTaskCounts() async {
     if (_categories.isEmpty) return;
-    final counts = await Future.wait(_categories.map((c) => _getTaskCount(c.id)));
+    final counts = await Future.wait(
+      _categories.map((c) => _getTaskCount(c.id)),
+    );
     _taskCounts = {
-      for (var i = 0; i < _categories.length; i++) _categories[i].id: counts[i]
+      for (var i = 0; i < _categories.length; i++) _categories[i].id: counts[i],
     };
     notifyListeners();
   }

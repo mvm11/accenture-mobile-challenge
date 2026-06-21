@@ -13,12 +13,12 @@ void main() {
   });
 
   Task makeTask(String id, {required String categoryId}) => Task(
-        id: id,
-        title: 'Task $id',
-        isCompleted: false,
-        categoryId: categoryId,
-        createdAt: DateTime(2024),
-      );
+    id: id,
+    title: 'Task $id',
+    isCompleted: false,
+    categoryId: categoryId,
+    createdAt: DateTime(2024),
+  );
 
   group('GetTaskCountByCategoryUseCase', () {
     test('returns 0 when no tasks exist for the category', () async {
@@ -36,15 +36,30 @@ void main() {
       expect(await useCase('cat-b'), 1);
     });
 
-    test('returns 0 for a category with no tasks even if others exist', () async {
-      gateway.seed([makeTask('1', categoryId: 'cat-a')]);
-      expect(await useCase('cat-z'), 0);
-    });
+    test(
+      'returns 0 for a category with no tasks even if others exist',
+      () async {
+        gateway.seed([makeTask('1', categoryId: 'cat-a')]);
+        expect(await useCase('cat-z'), 0);
+      },
+    );
 
     test('counts all tasks including completed ones', () async {
       gateway.seed([
-        Task(id: '1', title: 'T1', isCompleted: false, categoryId: 'cat-a', createdAt: DateTime(2024)),
-        Task(id: '2', title: 'T2', isCompleted: true, categoryId: 'cat-a', createdAt: DateTime(2024)),
+        Task(
+          id: '1',
+          title: 'T1',
+          isCompleted: false,
+          categoryId: 'cat-a',
+          createdAt: DateTime(2024),
+        ),
+        Task(
+          id: '2',
+          title: 'T2',
+          isCompleted: true,
+          categoryId: 'cat-a',
+          createdAt: DateTime(2024),
+        ),
       ]);
       expect(await useCase('cat-a'), 2);
     });

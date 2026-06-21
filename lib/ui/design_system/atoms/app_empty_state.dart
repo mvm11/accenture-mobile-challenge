@@ -35,7 +35,9 @@ class AppEmptyState extends StatelessWidget {
               const SizedBox(height: AppSpacing.sm),
               Text(
                 subtitle!,
-                style: AppTypography.bodySm.copyWith(color: cs.onSurfaceVariant),
+                style: AppTypography.bodySm.copyWith(
+                  color: cs.onSurfaceVariant,
+                ),
                 textAlign: TextAlign.center,
               ),
             ],

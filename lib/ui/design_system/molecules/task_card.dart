@@ -59,7 +59,9 @@ class TaskCard extends StatelessWidget {
                     Text(
                       task.title,
                       style: AppTypography.bodyMd.copyWith(
-                        decoration: isCompleted ? TextDecoration.lineThrough : null,
+                        decoration: isCompleted
+                            ? TextDecoration.lineThrough
+                            : null,
                         decorationColor: cs.onSurfaceVariant,
                         color: contentColor,
                       ),

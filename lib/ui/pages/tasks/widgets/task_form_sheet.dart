@@ -14,7 +14,11 @@ class TaskFormSheet extends StatefulWidget {
   final Task? editingTask;
   final String? preselectedCategoryId;
 
-  const TaskFormSheet({super.key, this.editingTask, this.preselectedCategoryId});
+  const TaskFormSheet({
+    super.key,
+    this.editingTask,
+    this.preselectedCategoryId,
+  });
 
   static Future<void> show(
     BuildContext context, {
@@ -26,7 +30,9 @@ class TaskFormSheet extends StatefulWidget {
       isScrollControlled: true,
       backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(AppSpacing.radiusLg)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppSpacing.radiusLg),
+        ),
       ),
       builder: (_) => TaskFormSheet(
         editingTask: editingTask,
@@ -51,8 +57,11 @@ class _TaskFormSheetState extends State<TaskFormSheet> {
   void initState() {
     super.initState();
     _titleCtrl = TextEditingController(text: widget.editingTask?.title);
-    _descriptionCtrl = TextEditingController(text: widget.editingTask?.description);
-    _selectedCategoryId = widget.editingTask?.categoryId ?? widget.preselectedCategoryId;
+    _descriptionCtrl = TextEditingController(
+      text: widget.editingTask?.description,
+    );
+    _selectedCategoryId =
+        widget.editingTask?.categoryId ?? widget.preselectedCategoryId;
   }
 
   @override
@@ -74,13 +83,13 @@ class _TaskFormSheetState extends State<TaskFormSheet> {
 
     try {
       await context.read<TasksController>().saveTask(
-            id: widget.editingTask?.id,
-            title: _titleCtrl.text,
-            description: _descriptionCtrl.text.trim().isEmpty
-                ? null
-                : _descriptionCtrl.text.trim(),
-            categoryId: _selectedCategoryId!,
-          );
+        id: widget.editingTask?.id,
+        title: _titleCtrl.text,
+        description: _descriptionCtrl.text.trim().isEmpty
+            ? null
+            : _descriptionCtrl.text.trim(),
+        categoryId: _selectedCategoryId!,
+      );
       if (mounted) Navigator.of(context).pop();
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -91,7 +100,8 @@ class _TaskFormSheetState extends State<TaskFormSheet> {
   Widget build(BuildContext context) {
     final categories = context.watch<TasksController>().categories;
     final mediaQuery = MediaQuery.of(context);
-    final bottomPadding = mediaQuery.viewInsets.bottom + mediaQuery.padding.bottom;
+    final bottomPadding =
+        mediaQuery.viewInsets.bottom + mediaQuery.padding.bottom;
     final isEditing = widget.editingTask != null;
     final hasNoCategories = categories.isEmpty;
 
@@ -179,12 +189,18 @@ class _NoCategoriesBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.info_outline, size: 20, color: AppFoundation.primaryAction),
+          Icon(
+            Icons.info_outline,
+            size: 20,
+            color: AppFoundation.primaryAction,
+          ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
               'You need at least one category before adding tasks. Go to the Categories tab to create one.',
-              style: AppTypography.bodySm.copyWith(color: AppFoundation.primaryAction),
+              style: AppTypography.bodySm.copyWith(
+                color: AppFoundation.primaryAction,
+              ),
             ),
           ),
         ],
@@ -221,7 +237,10 @@ class _CategorySelectorField extends StatelessWidget {
             ),
             Text(
               ' *',
-              style: TextStyle(color: AppFoundation.destructiveAction, fontSize: 13),
+              style: TextStyle(
+                color: AppFoundation.destructiveAction,
+                fontSize: 13,
+              ),
             ),
           ],
         ),
@@ -230,19 +249,23 @@ class _CategorySelectorField extends StatelessWidget {
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
           children: categories
-              .map((c) => _chip(
-                    context: context,
-                    label: c.name,
-                    id: c.id,
-                    color: ColorHelper.fromHex(c.colorHex),
-                  ))
+              .map(
+                (c) => _chip(
+                  context: context,
+                  label: c.name,
+                  id: c.id,
+                  color: ColorHelper.fromHex(c.colorHex),
+                ),
+              )
               .toList(),
         ),
         if (hasError) ...[
           const SizedBox(height: AppSpacing.xs),
           Text(
             'Please select a category',
-            style: AppTypography.bodySm.copyWith(color: AppFoundation.destructiveAction),
+            style: AppTypography.bodySm.copyWith(
+              color: AppFoundation.destructiveAction,
+            ),
           ),
         ],
       ],

@@ -26,7 +26,9 @@ class SaveTaskUseCase {
     final task = Task(
       id: id ?? _uuid.v4(),
       title: trimmedTitle,
-      description: description?.trim().isNotEmpty == true ? description!.trim() : null,
+      description: description?.trim().isNotEmpty == true
+          ? description!.trim()
+          : null,
       isCompleted: existing?.isCompleted ?? false,
       categoryId: categoryId,
       createdAt: existing?.createdAt ?? DateTime.now(),

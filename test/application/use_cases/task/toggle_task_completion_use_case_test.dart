@@ -13,11 +13,11 @@ void main() {
   });
 
   Task makeTask(String id, {required bool completed}) => Task(
-        id: id,
-        title: 'Task $id',
-        isCompleted: completed,
-        createdAt: DateTime(2024),
-      );
+    id: id,
+    title: 'Task $id',
+    isCompleted: completed,
+    createdAt: DateTime(2024),
+  );
 
   group('ToggleTaskCompletionUseCase', () {
     test('flips isCompleted from false to true', () async {

@@ -10,10 +10,12 @@ class RemoteConfigService {
   static Future<RemoteConfigService> init() async {
     final rc = FirebaseRemoteConfig.instance;
 
-    await rc.setConfigSettings(RemoteConfigSettings(
-      fetchTimeout: const Duration(seconds: 10),
-      minimumFetchInterval: const Duration(minutes: 1),
-    ));
+    await rc.setConfigSettings(
+      RemoteConfigSettings(
+        fetchTimeout: const Duration(seconds: 10),
+        minimumFetchInterval: const Duration(minutes: 1),
+      ),
+    );
 
     // Defaults used before the first successful fetch.
     await rc.setDefaults({_darkModeKey: false});

@@ -24,7 +24,9 @@ void main() {
     });
 
     test('does nothing when category does not exist', () async {
-      gateway.seed([const Category(id: 'cat-1', name: 'Work', colorHex: '#000')]);
+      gateway.seed([
+        const Category(id: 'cat-1', name: 'Work', colorHex: '#000'),
+      ]);
       await expectLater(useCase('nonexistent'), completes);
       expect(gateway.store.length, 1);
     });

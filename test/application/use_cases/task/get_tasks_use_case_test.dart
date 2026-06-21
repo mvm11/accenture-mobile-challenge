@@ -4,12 +4,12 @@ import 'package:accenture_mobile_challenge/domain/entities/task.dart';
 import '../../../helpers/fake_gateways.dart';
 
 Task _task(String id, {String? categoryId, bool completed = false}) => Task(
-      id: id,
-      title: 'Task $id',
-      isCompleted: completed,
-      categoryId: categoryId,
-      createdAt: DateTime(2024),
-    );
+  id: id,
+  title: 'Task $id',
+  isCompleted: completed,
+  categoryId: categoryId,
+  createdAt: DateTime(2024),
+);
 
 void main() {
   late FakeTaskGateway gateway;

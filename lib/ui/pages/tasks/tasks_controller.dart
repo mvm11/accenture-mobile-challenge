@@ -21,11 +21,11 @@ class TasksController extends ChangeNotifier {
     required DeleteTaskUseCase deleteTask,
     required ToggleTaskCompletionUseCase toggleCompletion,
     required GetAllCategoriesUseCase getAllCategories,
-  })  : _getTasks = getTasks,
-        _saveTask = saveTask,
-        _deleteTask = deleteTask,
-        _toggleCompletion = toggleCompletion,
-        _getAllCategories = getAllCategories;
+  }) : _getTasks = getTasks,
+       _saveTask = saveTask,
+       _deleteTask = deleteTask,
+       _toggleCompletion = toggleCompletion,
+       _getAllCategories = getAllCategories;
 
   static const int _pageSize = 20;
 
@@ -39,7 +39,9 @@ class TasksController extends ChangeNotifier {
 
   List<Task> get tasks => _tasks;
   List<Category> get categories => _categories;
-  Map<String, Category> get categoriesById => {for (final c in _categories) c.id: c};
+  Map<String, Category> get categoriesById => {
+    for (final c in _categories) c.id: c,
+  };
   String? get selectedCategoryId => _selectedCategoryId;
   bool get isLoading => _isLoading;
   bool get hasMore => _hasMore;
@@ -123,7 +125,9 @@ class TasksController extends ChangeNotifier {
     // Optimistic update: flip locally so the UI responds instantly.
     final index = _tasks.indexWhere((t) => t.id == taskId);
     if (index != -1) {
-      _tasks[index] = _tasks[index].copyWith(isCompleted: !_tasks[index].isCompleted);
+      _tasks[index] = _tasks[index].copyWith(
+        isCompleted: !_tasks[index].isCompleted,
+      );
       notifyListeners();
     }
     await _toggleCompletion(taskId);

@@ -29,10 +29,7 @@ class CategoryChipAtom extends StatelessWidget {
             decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
           const SizedBox(width: AppSpacing.xs),
-          Text(
-            name,
-            style: AppTypography.labelSm.copyWith(color: color),
-          ),
+          Text(name, style: AppTypography.labelSm.copyWith(color: color)),
         ],
       ),
     );

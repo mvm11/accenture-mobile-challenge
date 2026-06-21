@@ -13,11 +13,11 @@ void main() {
   });
 
   Task makeTask(String id) => Task(
-        id: id,
-        title: 'Task $id',
-        isCompleted: false,
-        createdAt: DateTime(2024),
-      );
+    id: id,
+    title: 'Task $id',
+    isCompleted: false,
+    createdAt: DateTime(2024),
+  );
 
   group('DeleteTaskUseCase', () {
     test('removes the task with the given id', () async {

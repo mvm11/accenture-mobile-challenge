@@ -39,7 +39,9 @@ void main() {
     });
 
     test('returns Category instances', () async {
-      gateway.seed([const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000')]);
+      gateway.seed([
+        const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
+      ]);
       final result = await useCase();
       expect(result.first, isA<Category>());
     });

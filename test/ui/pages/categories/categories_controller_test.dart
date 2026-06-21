@@ -12,7 +12,8 @@ CategoriesController _makeController({
   FakeCategoryGateway? catGateway,
   FakeTaskGateway? taskGateway,
 }) {
-  final cg = catGateway ?? FakeCategoryGateway()..seed(categories);
+  final cg = catGateway ?? FakeCategoryGateway()
+    ..seed(categories);
   final tg = taskGateway ?? FakeTaskGateway();
   return CategoriesController(
     getAllCategories: GetAllCategoriesUseCase(cg),
@@ -35,9 +36,11 @@ void main() {
 
     group('load()', () {
       test('sets isLoading to true during fetch then false after', () async {
-        final controller = _makeController(categories: [
-          const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
-        ]);
+        final controller = _makeController(
+          categories: [
+            const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
+          ],
+        );
         final loadingStates = <bool>[];
         controller.addListener(() => loadingStates.add(controller.isLoading));
 
@@ -48,10 +51,12 @@ void main() {
       });
 
       test('populates categories after successful load', () async {
-        final controller = _makeController(categories: [
-          const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
-          const Category(id: 'cat-2', name: 'Personal', colorHex: '#00FF00'),
-        ]);
+        final controller = _makeController(
+          categories: [
+            const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
+            const Category(id: 'cat-2', name: 'Personal', colorHex: '#00FF00'),
+          ],
+        );
         await controller.load();
         expect(controller.categories.length, 2);
       });
@@ -64,9 +69,8 @@ void main() {
         expect(controller.error, isNotNull);
 
         cg.throwOnFindAll(Exception(''));
-        final cg2 = FakeCategoryGateway()..seed([
-          const Category(id: 'c', name: 'C', colorHex: '#000'),
-        ]);
+        final cg2 = FakeCategoryGateway()
+          ..seed([const Category(id: 'c', name: 'C', colorHex: '#000')]);
         final controller2 = _makeController(catGateway: cg2);
         await controller2.load();
         expect(controller2.error, isNull);
@@ -82,9 +86,10 @@ void main() {
       });
 
       test('computes taskCounts after load', () async {
-        final cg = FakeCategoryGateway()..seed([
-          const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
-        ]);
+        final cg = FakeCategoryGateway()
+          ..seed([
+            const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
+          ]);
         final tg = FakeTaskGateway();
         final controller = _makeController(catGateway: cg, taskGateway: tg);
         await controller.load();
@@ -92,9 +97,11 @@ void main() {
       });
 
       test('notifies listeners during load', () async {
-        final controller = _makeController(categories: [
-          const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
-        ]);
+        final controller = _makeController(
+          categories: [
+            const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
+          ],
+        );
         int notifyCount = 0;
         controller.addListener(() => notifyCount++);
         await controller.load();
@@ -114,45 +121,64 @@ void main() {
       });
 
       test('updates existing category', () async {
-        final cg = FakeCategoryGateway()..seed([
-          const Category(id: 'cat-1', name: 'Old', colorHex: '#000'),
-        ]);
+        final cg = FakeCategoryGateway()
+          ..seed([const Category(id: 'cat-1', name: 'Old', colorHex: '#000')]);
         final controller = _makeController(catGateway: cg);
         await controller.load();
-        await controller.saveCategory(id: 'cat-1', name: 'New', colorHex: '#FFF');
+        await controller.saveCategory(
+          id: 'cat-1',
+          name: 'New',
+          colorHex: '#FFF',
+        );
         expect(controller.categories.first.name, 'New');
       });
     });
 
     group('deleteCategory()', () {
-      test('removes category from local list immediately (optimistic)', () async {
-        final controller = _makeController(categories: [
-          const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
-          const Category(id: 'cat-2', name: 'Personal', colorHex: '#00FF00'),
-        ]);
-        await controller.load();
-        expect(controller.categories.length, 2);
+      test(
+        'removes category from local list immediately (optimistic)',
+        () async {
+          final controller = _makeController(
+            categories: [
+              const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
+              const Category(
+                id: 'cat-2',
+                name: 'Personal',
+                colorHex: '#00FF00',
+              ),
+            ],
+          );
+          await controller.load();
+          expect(controller.categories.length, 2);
 
-        // Optimistic: synchronous part of deleteCategory runs immediately.
-        controller.deleteCategory('cat-1');
-        expect(controller.categories.length, 1);
-        expect(controller.categories.first.id, 'cat-2');
-      });
+          // Optimistic: synchronous part of deleteCategory runs immediately.
+          controller.deleteCategory('cat-1');
+          expect(controller.categories.length, 1);
+          expect(controller.categories.first.id, 'cat-2');
+        },
+      );
 
-      test('removes taskCount entry for the deleted category immediately', () async {
-        final controller = _makeController(categories: [
-          const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
-        ]);
-        await controller.load();
+      test(
+        'removes taskCount entry for the deleted category immediately',
+        () async {
+          final controller = _makeController(
+            categories: [
+              const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
+            ],
+          );
+          await controller.load();
 
-        controller.deleteCategory('cat-1');
-        expect(controller.taskCounts.containsKey('cat-1'), false);
-      });
+          controller.deleteCategory('cat-1');
+          expect(controller.taskCounts.containsKey('cat-1'), false);
+        },
+      );
 
       test('persists deletion — category absent on next load', () async {
-        final controller = _makeController(categories: [
-          const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
-        ]);
+        final controller = _makeController(
+          categories: [
+            const Category(id: 'cat-1', name: 'Work', colorHex: '#FF0000'),
+          ],
+        );
         await controller.load();
         await controller.deleteCategory('cat-1');
         // Verify persistence by reloading from the same underlying gateway.

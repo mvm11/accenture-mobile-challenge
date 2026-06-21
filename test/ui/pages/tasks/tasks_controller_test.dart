@@ -10,12 +10,12 @@ import 'package:accenture_mobile_challenge/ui/pages/tasks/tasks_controller.dart'
 import '../../../helpers/fake_gateways.dart';
 
 Task _task(String id, {String? categoryId, bool completed = false}) => Task(
-      id: id,
-      title: 'Task $id',
-      isCompleted: completed,
-      categoryId: categoryId,
-      createdAt: DateTime(2024),
-    );
+  id: id,
+  title: 'Task $id',
+  isCompleted: completed,
+  categoryId: categoryId,
+  createdAt: DateTime(2024),
+);
 
 TasksController _makeController({
   List<Task> tasks = const [],
@@ -23,8 +23,10 @@ TasksController _makeController({
   FakeTaskGateway? taskGateway,
   FakeCategoryGateway? catGateway,
 }) {
-  final tg = taskGateway ?? FakeTaskGateway()..seed(tasks);
-  final cg = catGateway ?? FakeCategoryGateway()..seed(categories);
+  final tg = taskGateway ?? FakeTaskGateway()
+    ..seed(tasks);
+  final cg = catGateway ?? FakeCategoryGateway()
+    ..seed(categories);
   return TasksController(
     getTasks: GetTasksUseCase(tg),
     saveTask: SaveTaskUseCase(tg),
@@ -61,7 +63,9 @@ void main() {
 
       test('loads categories after init', () async {
         final controller = _makeController(
-          categories: [const Category(id: 'c1', name: 'Work', colorHex: '#FF0')],
+          categories: [
+            const Category(id: 'c1', name: 'Work', colorHex: '#FF0'),
+          ],
         );
         await controller.init();
         expect(controller.categories.length, 1);
@@ -84,11 +88,13 @@ void main() {
 
     group('initForCategory()', () {
       test('loads only tasks for the specified category', () async {
-        final controller = _makeController(tasks: [
-          _task('1', categoryId: 'cat-a'),
-          _task('2', categoryId: 'cat-b'),
-          _task('3', categoryId: 'cat-a'),
-        ]);
+        final controller = _makeController(
+          tasks: [
+            _task('1', categoryId: 'cat-a'),
+            _task('2', categoryId: 'cat-b'),
+            _task('3', categoryId: 'cat-a'),
+          ],
+        );
         await controller.initForCategory('cat-a');
         expect(controller.tasks.length, 2);
         expect(controller.tasks.every((t) => t.categoryId == 'cat-a'), true);
@@ -103,10 +109,12 @@ void main() {
 
     group('categoriesById', () {
       test('returns a map from id to Category', () async {
-        final controller = _makeController(categories: [
-          const Category(id: 'c1', name: 'Work', colorHex: '#FF0'),
-          const Category(id: 'c2', name: 'Personal', colorHex: '#0F0'),
-        ]);
+        final controller = _makeController(
+          categories: [
+            const Category(id: 'c1', name: 'Work', colorHex: '#FF0'),
+            const Category(id: 'c2', name: 'Personal', colorHex: '#0F0'),
+          ],
+        );
         await controller.init();
         final map = controller.categoriesById;
         expect(map['c1']?.name, 'Work');
@@ -135,10 +143,12 @@ void main() {
       });
 
       test('resets tasks and fetches with new filter', () async {
-        final controller = _makeController(tasks: [
-          _task('1', categoryId: 'cat-a'),
-          _task('2', categoryId: 'cat-b'),
-        ]);
+        final controller = _makeController(
+          tasks: [
+            _task('1', categoryId: 'cat-a'),
+            _task('2', categoryId: 'cat-b'),
+          ],
+        );
         await controller.init();
         expect(controller.tasks.length, 2);
 
@@ -149,10 +159,12 @@ void main() {
       });
 
       test('can clear the category filter by passing null', () async {
-        final controller = _makeController(tasks: [
-          _task('1', categoryId: 'cat-a'),
-          _task('2'),
-        ]);
+        final controller = _makeController(
+          tasks: [
+            _task('1', categoryId: 'cat-a'),
+            _task('2'),
+          ],
+        );
         await controller.initForCategory('cat-a');
         expect(controller.tasks.length, 1);
 
@@ -243,7 +255,9 @@ void main() {
 
     group('toggleCompletion()', () {
       test('optimistically flips task completion in local list', () async {
-        final controller = _makeController(tasks: [_task('t1', completed: false)]);
+        final controller = _makeController(
+          tasks: [_task('t1', completed: false)],
+        );
         await controller.init();
         expect(controller.tasks.first.isCompleted, false);
 
@@ -253,7 +267,9 @@ void main() {
       });
 
       test('persists the toggle — completion is kept after reload', () async {
-        final controller = _makeController(tasks: [_task('t1', completed: false)]);
+        final controller = _makeController(
+          tasks: [_task('t1', completed: false)],
+        );
         await controller.init();
         await controller.toggleCompletion('t1');
         await controller.refresh();

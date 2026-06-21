@@ -47,7 +47,11 @@ void main() {
 
     group('equality', () {
       test('same id means equal regardless of other fields', () {
-        const other = Category(id: 'cat-1', name: 'Different', colorHex: '#000');
+        const other = Category(
+          id: 'cat-1',
+          name: 'Different',
+          colorHex: '#000',
+        );
         expect(category == other, isTrue);
       });
 
@@ -63,7 +67,11 @@ void main() {
 
     group('hashCode', () {
       test('same id produces same hashCode', () {
-        const other = Category(id: 'cat-1', name: 'Something else', colorHex: '#ABC');
+        const other = Category(
+          id: 'cat-1',
+          name: 'Something else',
+          colorHex: '#ABC',
+        );
         expect(category.hashCode, other.hashCode);
       });
 

@@ -10,7 +10,7 @@ class TaskSqliteAdapter implements TaskGateway {
   final SqliteDatabase _source;
 
   TaskSqliteAdapter({SqliteDatabase? source})
-      : _source = source ?? SqliteDatabase.instance;
+    : _source = source ?? SqliteDatabase.instance;
 
   Future<Database> get _db async => _source.database;
 
@@ -24,7 +24,10 @@ class TaskSqliteAdapter implements TaskGateway {
     final db = await _db;
     final (where, args) = _filters(categoryId, onlyCompleted);
 
-    final total = await count(categoryId: categoryId, onlyCompleted: onlyCompleted);
+    final total = await count(
+      categoryId: categoryId,
+      onlyCompleted: onlyCompleted,
+    );
 
     final rows = await db.query(
       'tasks',
@@ -82,7 +85,8 @@ class TaskSqliteAdapter implements TaskGateway {
     final db = await _db;
     final (where, args) = _filters(categoryId, onlyCompleted);
 
-    final sql = 'SELECT COUNT(*) AS n FROM tasks'
+    final sql =
+        'SELECT COUNT(*) AS n FROM tasks'
         '${where.isEmpty ? '' : ' WHERE $where'}';
 
     final result = await db.rawQuery(sql, args.isEmpty ? null : args);

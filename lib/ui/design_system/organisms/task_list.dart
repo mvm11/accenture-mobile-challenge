@@ -63,7 +63,9 @@ class TaskList extends StatelessWidget {
           return TaskCard(
             key: ValueKey(task.id),
             task: task,
-            category: task.categoryId != null ? categoriesById[task.categoryId] : null,
+            category: task.categoryId != null
+                ? categoriesById[task.categoryId]
+                : null,
             onToggle: () => onToggle(task),
             onDelete: () => onDelete(task),
             onTap: () => onTap(task),
