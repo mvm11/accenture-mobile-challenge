@@ -36,8 +36,14 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Prepare Firebase stubs
+        run: |
+          cp android/app/google-services.json.example android/app/google-services.json
+          cp ios/Runner/GoogleService-Info.plist.example ios/Runner/GoogleService-Info.plist
+          cp lib/firebase_options.dart.example lib/firebase_options.dart
+
       - name: Verify formatting
-        run: dart format --output=none --set-exit-if-changed .
+        run: dart format --output=none --set-exit-if-changed lib test
 
       - name: Analyze
         run: flutter analyze --no-fatal-infos

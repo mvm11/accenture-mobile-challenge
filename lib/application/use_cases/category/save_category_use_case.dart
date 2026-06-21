@@ -16,8 +16,9 @@ class SaveCategoryUseCase {
     required String colorHex,
   }) async {
     final trimmedName = name.trim();
-    if (trimmedName.isEmpty)
+    if (trimmedName.isEmpty) {
       throw ArgumentError('Category name cannot be empty');
+    }
 
     final category = Category(
       id: id ?? _uuid.v4(),
